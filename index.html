@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary Storage - Lưu Trữ Từ Vựng</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 VOCABULARY STORAGE</h1>
+        </header>
+
+        <main>
+            <!-- Unit Management Section -->
+            <section class="unit-section">
+                <div class="section-header">
+                    <h2>Units</h2>
+                    <button class="btn-add-unit" onclick="showAddUnitModal()">+ Add Unit</button>
+                </div>
+                
+                <div class="units-list" id="unitsList">
+                    <!-- Units will be generated here -->
+                </div>
+            </section>
+
+            <!-- Vocabulary Input Section -->
+            <section class="vocabulary-input-section" id="vocabInputSection" style="display: none;">
+                <div class="section-header">
+                    <h2>Add Vocabulary</h2>
+                    <button class="btn-back" onclick="backToUnits()">← Back</button>
+                </div>
+
+                <div class="input-form">
+                    <div class="form-group">
+                        <label for="wordInput">English Word</label>
+                        <input 
+                            type="text" 
+                            id="wordInput" 
+                            placeholder="Enter English word..."
+                            onkeypress="handleKeyPress(event)"
+                        >
+                    </div>
+
+                    <button class="btn-add-vocab" onclick="addVocabulary()">Add Word</button>
+                </div>
+
+                <!-- Vocabulary Cards -->
+                <div class="vocabulary-cards" id="vocabularyCards">
+                    <!-- Cards will be generated here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Add Unit Modal -->
+        <div class="modal" id="addUnitModal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('addUnitModal')">&times;</span>
+                <h2>Create New Unit</h2>
+                <input 
+                    type="text" 
+                    id="unitNameInput" 
+                    placeholder="Enter unit name..."
+                    class="modal-input"
+                >
+                <button class="btn-modal" onclick="createUnit()">Create</button>
+            </div>
+        </div>
+
+        <!-- Edit Unit Modal -->
+        <div class="modal" id="editUnitModal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('editUnitModal')">&times;</span>
+                <h2>Edit Unit Name</h2>
+                <input 
+                    type="text" 
+                    id="editUnitNameInput" 
+                    placeholder="Enter new unit name..."
+                    class="modal-input"
+                >
+                <button class="btn-modal" onclick="saveUnitEdit()">Save</button>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
